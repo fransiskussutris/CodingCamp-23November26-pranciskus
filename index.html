@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <!-- Total Balance -->
+    <section class="card balance-card">
+      <p class="label">Total Balance</p>
+      <p id="totalBalance" class="balance">Rp 0</p>
+      <p id="txCount" class="muted">0 transactions</p>
+    </section>
+
+    <!-- Input Form -->
+    <section class="card">
+      <h2>Add Transaction</h2>
+      <form id="txForm" novalidate>
+        <div class="field">
+          <label for="itemName">Item Name</label>
+          <input id="itemName" type="text" placeholder="e.g. Lunch" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" placeholder="e.g. 25000" min="1" step="any" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+        <p id="formError" class="error" role="alert"></p>
+        <button type="submit" class="btn primary">Add Transaction</button>
+      </form>
+
+      <!-- Optional: custom categories -->
+      <details class="custom-cat">
+        <summary>+ Add custom category</summary>
+        <form id="catForm" class="inline-form" novalidate>
+          <input id="newCategory" type="text" placeholder="e.g. Bills" maxlength="20" />
+          <button type="submit" class="btn">Add</button>
+        </form>
+        <p id="catError" class="error" role="alert"></p>
+      </details>
+    </section>
+
+    <!-- Chart -->
+    <section class="card">
+      <h2>Spending by Category</h2>
+      <div class="chart-wrap">
+        <canvas id="pieChart" aria-label="Pie chart of spending by category"></canvas>
+        <p id="chartEmpty" class="muted empty">No data yet — add a transaction.</p>
+      </div>
+    </section>
+
+    <!-- Transaction List -->
+    <section class="card">
+      <div class="list-head">
+        <h2>Transactions</h2>
+        <select id="sortSelect" aria-label="Sort transactions">
+          <option value="newest">Newest first</option>
+          <option value="amount-desc">Amount: high → low</option>
+          <option value="amount-asc">Amount: low → high</option>
+          <option value="category">Category (A–Z)</option>
+        </select>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+      <p id="listEmpty" class="muted empty">No transactions yet.</p>
+    </section>
+  </div>
+</body>
+</html>
